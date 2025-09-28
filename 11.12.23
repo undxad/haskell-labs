@@ -1,0 +1,9 @@
+import Data.List
+--клетка поля
+data Cell = Empty | Occupied | Hit
+--корабль
+data Ship = Ship { position :: [(Int,Int)] , isSunk :: [Bool] }
+ deriving (Show,Eq,Ord)
+--описание хода
+data Step = "промах" | "ранен" | "убит" | "такой ход уже был"
+ deriving (Show,Eq,Ord)

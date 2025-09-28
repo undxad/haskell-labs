@@ -1,0 +1,15 @@
+import Data.List
+--компаратор
+decComp :: (Double, Double) -> (Double, Double) -> Ordering
+decComp (x1, y1) (x2, y2)
+ | corner1 < corner2 = LT
+ | corner1 > corner2 = GT
+ | otherwise = compare (x1 * x1 + y1 * y1) (x2 * x2 + y2 * y2)
+  where
+   corner1 = cor2p (atan2 y1 x1)
+   corner2 = cor2p (atan2 y2 x2)
+--
+cor2p :: Double -> Double		
+cor2p a = if a < 0 then a + 2 * pi else a 
+minAngle :: [(Double, Double)] -> (Double, Double)
+minAngle = minimumBy decComp
